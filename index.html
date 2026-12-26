@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كروزاتي - سوق الجملة</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --wa: #16a34a;
+      --call: #2563eb;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 78px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 3px 0 0; font-size: 12px; opacity: 0.9; }
+    main { max-width: 720px; margin: 0 auto; padding: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .section-title { margin: 0 0 10px; font-size: 15px; color: var(--primary-dark); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus { outline: 2px solid rgba(15, 118, 110, 0.25); border-color: var(--primary); }
+    button { border: none; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-soft { background: #e6f4f1; color: var(--primary-dark); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-call { background: var(--call); color: #fff; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .mb-8 { margin-bottom: 8px; }
+    .offer-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      background: #f8fafc;
+    }
+    .thumb-img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      padding: 8px;
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      background: #f8fafc;
+    }
+    .seller-row-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .offer-head { display: flex; justify-content: space-between; align-items: start; gap: 8px; width: 100%; }
+    .offer-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .price { font-size: 15px; font-weight: 700; color: var(--primary-dark); white-space: nowrap; }
+    .meta { font-size: 12.5px; color: var(--muted); margin: 6px 0 10px; line-height: 1.6; }
+    .qty-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .qty-btn { width: 38px; padding: 7px 0; background: #e2e8f0; color: var(--text); font-size: 17px; }
+    .qty-val { min-width: 34px; text-align: center; font-weight: 700; }
+    .est-total { margin-right: auto; font-size: 13px; font-weight: 700; color: var(--text); }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .badge.off { background: #fee2e2; color: #991b1b; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center; }
+    .stat-box small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .stat-box strong { font-size: 13px; color: var(--text); word-break: break-word; }
+    .log-item { border-bottom: 1px solid var(--border); padding: 9px 0; font-size: 13px; line-height: 1.65; }
+    .log-item:last-child { border-bottom: none; }
+    .hidden { display: none !important; }
+    nav.bottom {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 30;
+    }
+    nav.bottom button {
+      border-radius: 0;
+      background: #fff;
+      color: var(--muted);
+      padding: 13px 6px;
+      font-size: 13px;
+    }
+    nav.bottom button.active {
+      color: var(--primary);
+      border-top: 3px solid var(--primary);
+      background: #f0fdfa;
+    }
+    .empty { text-align: center; color: var(--muted); padding: 18px 8px; font-size: 14px; }
+    .hint { font-size: 12px; color: var(--muted); margin: 0 0 6px; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>كروزاتي</h1>
+    <p>سوق الجملة بين البائع والشاري بالليرة السورية</p>
+  </header>
+
+  <main>
+    <section id="tab-market">
+      <div class="card">
+        <h2 class="section-title">بيانات الشاري وموقع التوصيل</h2>
+        <div class="grid-2 mb-8">
+          <input id="buyerName" type="text" placeholder="اسم الشاري أو المحل" />
+          <input id="buyerPhone" type="tel" placeholder="رقم الشاري (مثال: 09XXXXXXXX)" />
+        </div>
+        <div class="mb-8">
+          <input id="buyerLocation" type="text" placeholder="الموقع / العنوان بالتفصيل" />
+        </div>
+        <button id="gpsBtn" type="button" class="btn-soft">تحديد موقعي تلقائياً عبر GPS</button>
+      </div>
+
+      <div class="card">
+        <div class="grid-2">
+          <input id="searchInput" type="search" placeholder="ابحث عن صنف أو بائع..." />
+          <select id="areaFilter">
+            <option value="">كل المناطق</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="marketList"></div>
+    </section>
+
+    <section id="tab-sellers" class="hidden">
+      <div class="card">
+        <h2 class="section-title" id="sellerFormTitle">إضافة بضاعة جديدة بإيدك (مع صورة)</h2>
+        <input id="editOfferId" type="hidden" />
+        <div class="grid-2 mb-8">
+          <input id="sellerName" type="text" placeholder="اسم البائع" />
+          <input id="sellerPhone" type="tel" placeholder="واتساب البائع (9639XXXXXXXX)" />
+        </div>
+        <div class="grid-2 mb-8">
+          <input id="sellerArea" type="text" placeholder="المنطقة (مثال: حمص - كرم الشامي)" />
+          <input id="itemName" type="text" placeholder="اسم الصنف" />
+        </div>
+        <div class="grid-2 mb-8">
+          <select id="itemUnit">
+            <option value="كروز">كروز</option>
+            <option value="علبة">علبة</option>
+            <option value="كرتونة">كرتونة</option>
+          </select>
+          <input id="itemPrice" type="number" min="1" placeholder="السعر بالليرة السورية" />
+        </div>
+        <div class="mb-8">
+          <label class="hint" for="itemImageInput">صورة البضاعة (من الاستوديو أو الكاميرا مباشرة):</label>
+          <input id="itemImageInput" type="file" accept="image/*" />
+        </div>
+        <div id="imagePreviewWrap" class="preview-wrap hidden">
+          <img id="imagePreview" class="thumb-img" alt="معاينة الصورة" />
+          <button id="clearImageBtn" type="button" class="btn-danger" style="width:auto;padding:8px 12px;">إزالة الصورة</button>
+        </div>
+        <div class="grid-2">
+          <button id="saveOfferBtn" type="button" class="btn-primary">نشر البضاعة</button>
+          <button id="cancelEditBtn" type="button" class="btn-soft hidden">إلغاء التعديل</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">قائمة البائعين والبضائع المعروضة</h2>
+        <div id="sellerOffersList"></div>
+      </div>
+    </section>
+
+    <section id="tab-admin" class="hidden">
+      <div id="adminLock" class="card">
+        <h2 class="section-title">سجل الإدارة (محمي برمز سري)</h2>
+        <input id="adminPinInput" type="password" class="mb-8" placeholder="أدخل الرمز السري" />
+        <button id="unlockAdminBtn" type="button" class="btn-primary">دخول إلى السجل</button>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <div class="stats">
+          <div class="stat-box">
+            <small>أكثر بائع بيعاً</small>
+            <strong id="topSeller">-</strong>
+          </div>
+          <div class="stat-box">
+            <small>أكثر شارٍ طلباً</small>
+            <strong id="topBuyer">-</strong>
+          </div>
+          <div class="stat-box">
+            <small>إجمالي الطلبات</small>
+            <strong id="totalOrdersValue">0 ل.س</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">سجل العمليات (مين باع ومين اشترى)</h2>
+          <div class="grid-2 mb-8">
+            <button id="exportCsvBtn" type="button" class="btn-soft">تصدير السجل CSV</button>
+            <button id="exportJsonBtn" type="button" class="btn-soft">نسخة احتياطية JSON</button>
+          </div>
+          <div class="mb-8">
+            <label class="hint" for="importJsonInput">استيراد نسخة احتياطية (JSON):</label>
+            <input id="importJsonInput" type="file" accept=".json,application/json" />
+          </div>
+          <div id="logsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button type="button" data-tab="market" class="active">السوق للشاري</button>
+    <button type="button" data-tab="sellers">قائمة البائعين</button>
+    <button type="button" data-tab="admin">سجل الإدارة</button>
+  </nav>
+
+  <script>
+    const ADMIN_PIN = "1234";
+
